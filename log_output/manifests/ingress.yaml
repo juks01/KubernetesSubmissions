@@ -4,12 +4,20 @@ metadata:
   name: dwk-material-ingress
 spec:
   rules:
-  - http:
+  - host: school.local  # added to hosts file
+    http:
       paths:
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: hashgenerator-svc
+            name: hashresponse-svc
             port:
-              number: 2346
+              number: 2345
+      - path: /pingpong
+        pathType: Prefix
+        backend:
+          service:
+            name: pingpong-svc
+            port:
+              number: 2347
