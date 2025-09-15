@@ -21,3 +21,10 @@ spec:
             name: pingpong-svc
             port:
               number: 2347
+      - path: /image
+        pathType: Prefix
+        backend:
+          service:
+            name: image-svc
+            port:
+              number: 2348
